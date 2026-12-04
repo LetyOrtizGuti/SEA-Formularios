@@ -1,0 +1,234 @@
+body{font-family: Arial, sans-serif; background-color: #f5f3ef; color: #222222; margin: 0; padding: 40px; }
+h1{font-size: 40px; color: #183c35; }
+p{font-size: 18px; line-height: 1.6; }
+button{background-color: #183c35; color: white; padding: 15px 25px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-right: 10px }
+button:hover{background-color: #28594e; }
+header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid #dddddd;
+    padding-bottom: 20px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #183c35;
+}
+
+main {
+    max-width: 1000px;
+    margin: 60px auto;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.hero h1 {
+    font-size: 52px;
+}
+
+.applications {
+    display: flex;
+    gap: 30px;
+}
+
+.application-card {
+    flex: 1;
+    background-color: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.application-card h3 {
+    color: #183c35;
+    font-size: 24px;
+}
+
+.application-card p {
+    color: #555555;
+    margin-bottom: 30px;
+}
+/* FORMULARIOS */
+
+form {
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    max-width: 650px;
+    margin: 40px auto;
+}
+
+form label {
+    display: block;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    color: #183c35;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+form input:focus,
+form textarea:focus {
+    outline: none;
+    border-color: #183c35;
+}
+
+form button {
+    margin-top: 30px;
+}
+<a href="{{ url_for('home') }}">← Volver a SEA</a>
+/* MEJORA DE LOS FORMULARIOS SEA */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+form h2 {
+    color: #183c35;
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+form label {
+    margin-top: 15px;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    max-width: 100%;
+}
+
+form button {
+    align-self: flex-start;
+}
+
+.back-link {
+    display: block;
+    max-width: 650px;
+    margin: 20px auto;
+    color: #183c35;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+/* FORMULARIO DE CLUB SEA */
+
+.form-page {
+    max-width: 850px;
+    margin: 50px auto;
+}
+
+.form-intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.form-intro h1 {
+    font-size: 42px;
+}
+
+.form-intro p {
+    color: #555555;
+}
+
+.form-page form {
+    max-width: 700px;
+    background-color: white;
+    padding: 45px;
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-section {
+    border-bottom: 1px solid #e5e5e5;
+    padding-bottom: 30px;
+    margin-bottom: 20px;
+}
+
+.form-section h2 {
+    color: #183c35;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.form-section p {
+    color: #777777;
+    font-size: 15px;
+}
+
+.form-page form label {
+    display: block;
+    font-weight: bold;
+    color: #183c35;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.form-page form input,
+.form-page form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    box-sizing: border-box;
+    background-color: #fafafa;
+}
+
+.form-page form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.form-page form input:focus,
+.form-page form textarea:focus {
+    outline: none;
+    border-color: #183c35;
+    background-color: white;
+}
+
+.form-page form button {
+    margin-top: 25px;
+    align-self: flex-start;
+}
+
+@media (max-width: 600px) {
+    .form-page form {
+        padding: 25px;
+    }
+
+    .form-intro h1 {
+        font-size: 32px;
+    }
+}

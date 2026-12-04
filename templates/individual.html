@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SEA | Solicitud Individual</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main>
+
+        <h1>Solicitud Individual</h1>
+
+        <p>Únete a SEA como estudiante emprendedor.</p>
+        <p><strong>Los campos marcados con * son obligatorios.</strong></p>
+
+        <form action="{{ url_for('individual') }}" method="POST">
+
+            <label>Nombre completo *</label>
+            <input type="text" name="name" placeholder="Tu nombre completo" required>
+            <label>Email universitario *</label>
+            <input type="email" name="email" placeholder="nombre@universidad.es" required>
+            <label>Universidad *</label>
+            <input type="text" name="university" placeholder="Tu universidad" required>
+            <label>Grado universitario *</label>
+           <input type="text" name="degree" placeholder="Tu grado" required>
+            <label>Perfil de LinkedIn (opcional)</label>
+            <input type="url" name="linkedin" placeholder="https://linkedin.com/in/...">
+            <label>¿Por qué quieres unirte a SEA? *</label>
+           <textarea name="motivation" placeholder="Cuéntanos tu motivación" required></textarea> 
+            <button type="submit">Enviar solicitud</button>
+
+        </form>
+
+    </main>
+
+</body>
+<a class="back-link" href="{{ url_for('home') }}">← Volver a SEA</a>
+</html>

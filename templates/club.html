@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SEA | Solicitud de Club</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2 class="logo">SEA</h2>
+        <p>Spanish Entrepreneurship Association</p>
+    </header>
+
+    <main class="form-page">
+
+        <div class="form-intro">
+            <h1>Solicitud de Club Universitario</h1>
+            <p>Incorpora tu club de emprendimiento a la comunidad SEA.</p>
+        </div>
+
+        <form action="{{ url_for('club') }}" method="POST">
+
+            <section class="form-section">
+
+                <h2>Información del club </h2>
+                <p>Cuéntanos más sobre vuestra organización. </p>
+                <p><strong>Los campos marcados con * son obligatorios.</strong></p>
+
+                <label>Nombre del club *</label>
+                <input type="text" name="club_name" placeholder="Nombre de tu club" required>
+
+                <label>Universidad *</label>
+                <input type="text" name="university" placeholder="Nombre de la universidad" required>
+
+                <label>Descripción del club *</label>
+                <textarea name="description" placeholder="Cuéntanos qué hace vuestro club" required></textarea>
+
+                <label>Número de miembros *</label>
+                <input type="number" name="members" placeholder="Número aproximado de miembros" min="1" required>
+
+                <label>Web o Instagram del club (opcional)</label>
+                <input type="url" name="club_website" placeholder="https://...">
+
+            </section>
+
+            <section class="form-section">
+
+                <h2>Información del representante </h2>
+                <p>Datos del presidente que representa al club.</p>
+                <p><strong>Los campos marcados con * son obligatorios.</strong></p>
+
+                <label>Nombre completo del presidente *</label>
+                <input type="text" name="president" placeholder="Nombre del presidente" required>
+
+                <label>Email universitario *</label>
+                <input type="email" name="email" placeholder="presidente@universidad.es" required>
+
+                <label>LinkedIn (opcional)</label>
+                <input type="url" name="linkedin" placeholder="https://linkedin.com/in/...">
+
+            </section>
+
+            <button type="submit">Enviar solicitud del club</button>
+
+        </form>
+
+        <a class="back-link" href="{{ url_for('home') }}">← Volver a SEA</a>
+
+    </main>
+
+</body>
+</html>

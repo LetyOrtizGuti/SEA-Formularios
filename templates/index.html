@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SEA | Únete a nuestra comunidad</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2 class="logo">SEA</h2>
+        <p>Spanish Entrepreneurship Association</p>
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <h1>Construyendo el futuro de la innovación universitaria</h1>
+
+            <p>
+                SEA conecta a estudiantes y clubes universitarios de toda España
+                para potenciar iniciativas e inspirar a la siguiente generación
+                de emprendedores.
+            </p>
+
+            <h2>Únete a nuestra comunidad</h2>
+
+            <p>Elige cómo te gustaría registrarte:</p>
+
+        </section>
+
+        <section class="applications">
+
+            <div class="application-card">
+
+                <h3>Formulario Individual</h3>
+
+                <p>
+                    Si eres un estudiante interesado en unirte a SEA,
+                    completa este formulario.
+                </p>
+
+               <a href="{{ url_for('individual') }}">
+    <button type="button">Completar Formulario Individual</button>
+</a>
+
+            </div>
+
+            <div class="application-card">
+
+                <h3>Formulario de Equipo</h3>
+
+                <p>
+                    Si eres parte de un equipo o club universitario,
+                    completa este formulario.
+                </p>
+
+               <a href="{{ url_for('club') }}">
+    <button type="button">Completar Formulario de Equipo</button>
+</a> 
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
