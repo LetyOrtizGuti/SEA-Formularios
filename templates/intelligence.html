@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}SEA Intelligence{% endblock %}
+
+{% block content %}
+<main class="container ai-page">
+
+    <section class="ai-hero">
+
+        <span class="ai-eyebrow">
+            ✳ SMART COMMUNITY SEARCH
+        </span>
+
+        <h1>Encuentra tu próxima conexión.</h1>
+
+        <p>
+            Descubre estudiantes y clubes universitarios
+            que comparten tus intereses.
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('intelligence') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <textarea name="query"
+                      maxlength="500"
+                      required
+                      placeholder="Ej. Busco estudiantes interesados en inteligencia artificial y emprendimiento...">{{ query }}</textarea>
+
+            <div class="ai-controls">
+
+                <select name="profile_type">
+
+                    {% for option, label in [
+                        ("Todos", "Todos los perfiles"),
+                        ("Estudiante", "Estudiantes"),
+                        ("Club", "Clubes universitarios")
+                    ] %}
+
+                    <option value="{{ option }}"
+                        {% if profile_type == option %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit">
+                    ✧ Buscar coincidencias
+                </button>
+
+            </div>
+
+        </form>
+
+        <p class="ai-disclaimer">
+            Motor de búsqueda basado en NLP,
+            TF-IDF y similitud coseno.
+        </p>
+
+    </section>
+
+    <section class="ai-results">
+
+        <div class="demo-notice">
+            SEA COMMUNITY · Directorio de estudiantes y clubes universitarios.
+        </div>
+
+        {% if query %}
+
+        <div class="results-heading">
+            <h2>Resultados de búsqueda</h2>
+            <span>{{ results|length }} coincidencias</span>
+        </div>
+
+        {% for profile in results %}
+
+        <article class="result-card">
+
+            <div class="result-header">
+
+                <div class="profile-avatar
+                    {% if profile.type == 'Club' %}club-avatar{% endif %}">
+                    {{ profile.name[:2]|upper }}
+                </div>
+
+                <div class="profile-info">
+                    <span class="profile-type">
+                        {{ profile.type }}
+                    </span>
+                    <h3>{{ profile.name }}</h3>
+                    <p>{{ profile.university }}</p>
+                </div>
+
+                <div class="match-score">
+                    {{ profile.score }}%
+                    <small>Similitud textual</small>
+                </div>
+
+            </div>
+
+            <span class="degree-tag">
+                {{ profile.degree }}
+            </span>
+
+            <p class="profile-description">
+                {{ profile.description }}
+            </p>
+
+            <div class="score-track">
+                <div class="score-fill"
+                     style="width: {{ profile.score }}%">
+                </div>
+            </div>
+
+            
+            <div class="contact-section">
+                <span class="source-tag real-tag">
+                    Perfil registrado en SEA
+                </span>
+                
+    {% if profile.email or profile.linkedin %}
+
+        <div class="contact-info">
+            {% if profile.email %}
+                <p>Email: {{ profile.email }}</p>
+            {% endif %}
+
+            {% if profile.linkedin %}
+                <p>LinkedIn: {{ profile.linkedin }}</p>
+            {% endif %}
+        </div>
+
+    {% else %}
+        <p>Información de contacto privada.</p>
+    {% endif %}
+    
+            </div>
+
+        </article>
+
+        {% else %}
+
+        <div class="empty-results">
+            <h3>No hemos encontrado coincidencias.</h3>
+            <p>Prueba con otros intereses o palabras clave.</p>
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+
+        <div class="empty-results">
+            <h3>¿Qué tipo de perfil estás buscando?</h3>
+            <p>Prueba con inteligencia artificial, finanzas,
+            sostenibilidad, diseño o emprendimiento.</p>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+{% endblock %}

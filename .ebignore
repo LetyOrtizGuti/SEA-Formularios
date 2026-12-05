@@ -1,0 +1,40 @@
+# Credenciales — nunca subir a AWS
+.env
+
+# Entorno virtual de Python
+.venv/
+venv/
+env/
+
+# Caché de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Git
+.git/
+.gitignore
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+.env
+.env.*
+.venv/
+.git/
+__pycache__/
+*.pyc
+*.backup
+*.backup.py
+*.previous.html
+*.previous.css
+backup_*/
+requirements-local.txt
+demo_data.py
+*.dump
+*.zip
+.DS_Store

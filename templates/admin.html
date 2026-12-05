@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <span class="auth-tag">SEA · ADMINISTRATION</span>
+
+    <h1>Community management.</h1>
+<a class="button" href="{{ url_for('admin.analytics_dashboard') }}">SEA Analytics ↗</a>
+
+    <p>Gestiona el acceso a la comunidad SEA.</p>
+
+    <div class="admin-stats">
+
+        <div class="stat-card">
+            <span>Usuarios registrados</span>
+            <h2>{{ stats.total }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Solicitudes pendientes</span>
+            <h2>{{ stats.pending }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Usuarios aprobados</span>
+            <h2>{{ stats.approved }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Administradores</span>
+            <h2>{{ stats.admins }}</h2>
+        </div>
+
+    </div>
+
+    <h2>Gestion de miembros</h2>
+
+    {% for user in users %}
+
+        <div class="admin-user">
+
+            <div>
+                <h3>{{ user[1] }}</h3>
+                <p>{{ user[2] }}</p>
+                <small>{{ user[5] }}</small>
+
+                {% if user[4] %}
+                    <span class="status-approved">
+                        Acceso aprobado
+                    </span>
+                {% else %}
+                    <span class="status-pending">
+                        Pendiente de aprobacion
+                    </span>
+                {% endif %}
+            </div>
+
+            {% if user[3] == "admin" %}
+
+                <span>Administrador</span>
+
+            {% else %}
+
+                <form method="POST"
+                      action="{{ url_for('admin.update_user', user_id=user[0]) }}">
+
+                    <input type="hidden" name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    {% if user[4] %}
+
+                        <button class="revoke-button"
+                                name="action" value="revoke">
+                            Revocar acceso
+                        </button>
+
+                    {% else %}
+
+                        <button class="button"
+                                name="action" value="approve">
+                            Aprobar acceso
+                        </button>
+
+                    {% endif %}
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

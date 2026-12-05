@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEA | Solicitud recibida</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h2 class="logo">SEA</h2>
+        <p>Spanish Entrepreneurship Association</p>
+    </header>
+    <main class="form-page">
+        <div class="form-intro">
+            <h1>¡Solicitud recibida!</h1>
+            <p>Gracias por unirte a SEA, {{ name | e }}.</p>
+        </div>
+        <ul>
+            <li><strong>Nombre:</strong> {{ name | e }}</li>
+            <li><strong>Email:</strong> {{ email | e }}</li>
+            <li><strong>Universidad:</strong> {{ university | e }}</li>
+            <li><strong>Grado:</strong> {{ degree | e }}</li>
+            {% if linkedin %}
+            <li><strong>LinkedIn:</strong> {{ linkedin | e }}</li>
+            {% endif %}
+            <li><strong>Motivación:</strong> {{ motivation | e }}</li>
+        </ul>
+        <a class="back-link" href="{{ url_for('home') }}">← Volver a SEA</a>
+    </main>
+</body>
+</html>

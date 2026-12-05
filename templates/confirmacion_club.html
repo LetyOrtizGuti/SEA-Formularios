@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEA | Solicitud de club recibida</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h2 class="logo">SEA</h2>
+        <p>Spanish Entrepreneurship Association</p>
+    </header>
+    <main class="form-page">
+        <div class="form-intro">
+            <h1>¡Solicitud de club recibida!</h1>
+            <p>Gracias por registrar {{ club_name | e }} en SEA.</p>
+        </div>
+        <ul>
+            <li><strong>Club:</strong> {{ club_name | e }}</li>
+            <li><strong>Universidad:</strong> {{ university | e }}</li>
+            <li><strong>Presidente:</strong> {{ president | e }}</li>
+            <li><strong>Email:</strong> {{ email | e }}</li>
+        </ul>
+        <a class="back-link" href="{{ url_for('home') }}">← Volver a SEA</a>
+    </main>
+</body>
+</html>

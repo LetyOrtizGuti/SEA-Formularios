@@ -1,2 +1,31 @@
 .env
 __pycache__/
+# Credenciales privadas
+.env
+.env.*
+!.env.example
+
+# Entorno virtual
+.venv/
+
+# Archivos temporales
+__pycache__/
+*.pyc
+.DS_Store
+
+# Copias de seguridad
+backup_*/
+*.backup.py
+*.zip
+
+# Development files
+*.backup
+*.backup.py
+*.previous.html
+*.previous.css
+backup_*/
+requirements-local.txt
+demo_data.py
+*.dump
+*.sqlite
+*.sqlite3

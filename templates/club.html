@@ -1,78 +1,126 @@
-<!DOCTYPE html>
-<html lang="es">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
+{% block title %}SEA — Registro de clubes{% endblock %}
 
-    <title>SEA | Solicitud de Club</title>
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-
-<body>
-
-    <header>
-        <h2 class="logo">SEA</h2>
-        <p>Spanish Entrepreneurship Association</p>
-    </header>
-
-    <main class="form-page">
-
-        <div class="form-intro">
-            <h1>Solicitud de Club Universitario</h1>
-            <p>Incorpora tu club de emprendimiento a la comunidad SEA.</p>
+{% block content %}
+<main class="form-layout">
+    <aside class="form-sidebar">
+        <span class="eyebrow">02 / ORGANIZACIONES</span>
+        <h1>Inscripción de clubes.</h1>
+        <p>Incorpora tu asociación universitaria a la red
+        nacional de emprendimiento de SEA.</p>
+        <div class="sidebar-note">
+            <span>01</span> Vuestra organización
+            <br><br>
+            <span>02</span> Vuestro representante
         </div>
-
-        <form action="{{ url_for('club') }}" method="POST">
-
-            <section class="form-section">
-
-                <h2>Información del club </h2>
-                <p>Cuéntanos más sobre vuestra organización. </p>
-                <p><strong>Los campos marcados con * son obligatorios.</strong></p>
-
-                <label>Nombre del club *</label>
-                <input type="text" name="club_name" placeholder="Nombre de tu club" required>
-
-                <label>Universidad *</label>
-                <input type="text" name="university" placeholder="Nombre de la universidad" required>
-
-                <label>Descripción del club *</label>
-                <textarea name="description" placeholder="Cuéntanos qué hace vuestro club" required></textarea>
-
-                <label>Número de miembros *</label>
-                <input type="number" name="members" placeholder="Número aproximado de miembros" min="1" required>
-
-                <label>Web o Instagram del club (opcional)</label>
-                <input type="url" name="club_website" placeholder="https://...">
-
-            </section>
-
-            <section class="form-section">
-
-                <h2>Información del representante </h2>
-                <p>Datos del presidente que representa al club.</p>
-                <p><strong>Los campos marcados con * son obligatorios.</strong></p>
-
-                <label>Nombre completo del presidente *</label>
-                <input type="text" name="president" placeholder="Nombre del presidente" required>
-
-                <label>Email universitario *</label>
-                <input type="email" name="email" placeholder="presidente@universidad.es" required>
-
-                <label>LinkedIn (opcional)</label>
-                <input type="url" name="linkedin" placeholder="https://linkedin.com/in/...">
-
-            </section>
-
-            <button type="submit">Enviar solicitud del club</button>
-
-        </form>
-
         <a class="back-link" href="{{ url_for('home') }}">← Volver a SEA</a>
+    </aside>
 
-    </main>
+    <form class="modern-form" action="{{ url_for('club') }}" method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <span class="eyebrow">FORMULARIO DE INSCRIPCIÓN</span>
+        <h2>Información de la organización</h2>
+        <p class="muted">Los campos con * son obligatorios.</p>
 
-</body>
-</html>
+        <section class="form-section">
+            <h3>01. Información del club</h3>
+            <div class="fields">
+                <label>Nombre del club *
+                    <input type="text" name="club_name"
+                    placeholder="Nombre de la organización" required>
+                </label>
+
+                <label>Universidad *
+                    <input type="text" name="university"
+                    placeholder="Universidad" required>
+                </label>
+
+                <label class="full">Descripción del club *
+                    <textarea name="description"
+                    placeholder="Vuestra misión, actividades e intereses..." required></textarea>
+                </label>
+
+                <label>Número de miembros *
+                    <input type="number" name="members"
+                    min="1" placeholder="Ej. 25" required>
+                </label>
+
+                <label>Web o Instagram · Opcional
+                    <input type="url" name="club_website"
+                    placeholder="https://...">
+                </label>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h3>02. Información del representante</h3>
+            <div class="fields">
+                <label>Nombre del presidente *
+                    <input type="text" name="president"
+                    placeholder="Nombre y apellidos" required>
+                </label>
+
+                <label>Email universitario *
+                    <input type="email" name="email"
+                    placeholder="nombre@universidad.es" required>
+                </label>
+
+                <label class="full">LinkedIn · Opcional
+                    <input type="url" name="linkedin"
+                    placeholder="https://linkedin.com/in/...">
+                </label>
+            </div>
+        </section>
+
+        
+
+<section class="form-section privacy-section">
+
+    <h3>Privacidad y visibilidad</h3>
+
+    <p>Tu participacion en SEA es voluntaria.
+    Tu decides que informacion quieres compartir.</p>
+
+    <label class="consent-option">
+        <input type="checkbox" name="searchable" value="true">
+        <span>
+            <strong>Visibilidad del perfil</strong><br>
+            Autorizo que el nombre del perfil, universidad,
+            estudios o actividad e intereses aparezcan
+            en SEA Intelligence, incluyendo las busquedas
+            realizadas por visitantes sin cuenta.
+        </span>
+    </label>
+
+    <label class="consent-option">
+        <input type="checkbox" name="share_contact" value="true">
+        <span>
+            <strong>Compartir datos de contacto</strong><br>
+            Autorizo que el correo electronico y LinkedIn
+            sean visibles exclusivamente para usuarios
+            registrados, aprobados por SEA y con una
+            sesion iniciada, con la finalidad de facilitar
+            conexiones y colaboraciones profesionales.
+        </span>
+    </label>
+
+    <div class="privacy-note">
+        Los visitantes anonimos y los usuarios no aprobados
+        no podran consultar estos datos de contacto
+        a traves del buscador.
+        Para compartir el contacto debes autorizar tambien
+        la visibilidad del perfil.
+    </div>
+
+    <p>
+        Ambas autorizaciones son opcionales y no condicionan
+        la inscripcion en SEA.
+    </p>
+
+</section>
+
+<button class="button" type="submit">Enviar inscripción ↗</button>
+    </form>
+</main>
+{% endblock %}

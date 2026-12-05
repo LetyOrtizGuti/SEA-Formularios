@@ -96,7 +96,7 @@ form textarea:focus {
 form button {
     margin-top: 30px;
 }
-<a href="{{ url_for('home') }}">← Volver a SEA</a>
+
 /* MEJORA DE LOS FORMULARIOS SEA */
 
 form {
@@ -230,5 +230,136 @@ form button {
 
     .form-intro h1 {
         font-size: 32px;
+    }
+}
+/* SEA — PREMIUM FORM DESIGN */
+
+:root {
+    --forest: #183c35;
+    --sage: #52766a;
+    --mist: #dce5dd;
+    --ivory: #f7f6f2;
+    --white: #ffffff;
+}
+
+body {
+    background-color: var(--ivory);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--forest);
+}
+
+.form-page {
+    max-width: 860px;
+    margin: 60px auto;
+    padding: 0 24px;
+}
+
+.form-intro h1 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(32px, 6vw, 52px);
+    letter-spacing: -1.5px;
+}
+
+.form-intro p {
+    color: var(--sage);
+    line-height: 1.7;
+}
+
+.form-page form {
+    width: 100%;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 48px;
+    background: var(--white);
+    border: 1px solid var(--mist);
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(24, 60, 53, 0.06);
+}
+
+.form-section {
+    padding-bottom: 32px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--mist);
+}
+
+form h2,
+.form-section h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 28px;
+    color: var(--forest);
+}
+
+form label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+form input,
+form textarea,
+form select,
+.form-page form input,
+.form-page form textarea {
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid var(--mist);
+    border-radius: 10px;
+    background-color: #fafbf9;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus,
+.form-page form input:focus,
+.form-page form textarea:focus {
+    outline: none;
+    border-color: var(--sage);
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(82, 118, 106, 0.12);
+}
+
+form input::placeholder,
+form textarea::placeholder {
+    color: #98a49e;
+}
+
+form button,
+.form-page form button {
+    width: 100%;
+    padding: 17px;
+    margin-top: 24px;
+    border: none;
+    border-radius: 10px;
+    background: var(--forest);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+form button:hover {
+    background: var(--sage);
+    transform: translateY(-2px);
+}
+
+.back-link {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 600px) {
+    .form-page {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .form-page form {
+        padding: 24px;
     }
 }

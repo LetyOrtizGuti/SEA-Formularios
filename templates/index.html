@@ -1,75 +1,110 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends "base.html" %}
+{% block title %}SEA — Inscripciones{% endblock %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block content %}
+<main class="container">
 
-    <title>SEA | Únete a nuestra comunidad</title>
+    <section class="campus-hero">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+        <span class="registration-tag">
+            ✳ INSCRIPCIONES SEA
+        </span>
 
-<body>
+        <h1>El futuro se construye en comunidad.</h1>
 
-    <header>
-        <h2 class="logo">SEA</h2>
-        <p>Spanish Entrepreneurship Association</p>
-    </header>
+        <p class="hero-description">
+            Únete a la red española de estudiantes y clubes
+            universitarios de emprendimiento.
+        </p>
 
-    <main>
+        <div class="campus-banner">
+            <img src="{{ url_for('static', filename='campus.jpg') }}"
+                 alt="Estudiantes universitarios colaborando">
 
-        <section class="hero">
+            <div class="banner-caption">
+                Think big. Start together. ↗
+            </div>
+        </div>
 
-            <h1>Construyendo el futuro de la innovación universitaria</h1>
+    </section>
 
-            <p>
-                SEA conecta a estudiantes y clubes universitarios de toda España
-                para potenciar iniciativas e inspirar a la siguiente generación
-                de emprendedores.
-            </p>
+    <section id="community" class="community">
 
-            <h2>Únete a nuestra comunidad</h2>
+        <h2>Formularios de inscripción</h2>
 
-            <p>Elige cómo te gustaría registrarte:</p>
+        <p class="section-description">
+            Selecciona la modalidad que corresponda a tu perfil.
+        </p>
 
-        </section>
+        <div class="cards">
 
-        <section class="applications">
+            <a class="application-card student-card"
+               href="{{ url_for('individual') }}">
 
-            <div class="application-card">
+                <svg width="40" height="40" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.5">
+                    <path d="M2 10l10-5 10 5-10 5-10-5z"/>
+                    <path d="M6 12v5c4 3 8 3 12 0v-5"/>
+                    <path d="M22 10v7"/>
+                </svg>
 
-                <h3>Formulario Individual</h3>
+                <span class="card-number">01 / ESTUDIANTES</span>
+
+                <h3>Inscripción individual</h3>
+
+                <p>Para estudiantes que quieren formar parte de SEA.</p>
+
+                <span class="card-action">
+                    Completar formulario ↗
+                </span>
+
+            </a>
+
+            <a class="application-card club-card"
+               href="{{ url_for('club') }}">
+
+                <svg width="40" height="40" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.5">
+                    <circle cx="9" cy="7" r="3"/>
+                    <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
+                    <path d="M16 4a3 3 0 0 1 0 6"/>
+                    <path d="M18 14a5 5 0 0 1 4 5v2"/>
+                </svg>
+
+                <span class="card-number">02 / ORGANIZACIONES</span>
+
+                <h3>Inscripción de clubes</h3>
 
                 <p>
-                    Si eres un estudiante interesado en unirte a SEA,
-                    completa este formulario.
+                    Para asociaciones y clubes de
+                    emprendimiento universitario.
                 </p>
 
-               <a href="{{ url_for('individual') }}">
-    <button type="button">Completar Formulario Individual</button>
-</a>
+                <span class="card-action">
+                    Completar formulario ↗
+                </span>
 
-            </div>
+            </a>
 
-            <div class="application-card">
+        </div>
 
-                <h3>Formulario de Equipo</h3>
-
+        <section class="intelligence">
+            <div>
+                <h2>✧ SEA Intelligence</h2>
                 <p>
-                    Si eres parte de un equipo o club universitario,
-                    completa este formulario.
+                    Encuentra estudiantes, clubes y oportunidades
+                    que encajen con tus intereses.
                 </p>
-
-               <a href="{{ url_for('club') }}">
-    <button type="button">Completar Formulario de Equipo</button>
-</a> 
-
             </div>
 
+            <a class="button" href="{{ url_for('intelligence') }}">
+        Explorar Intelligence ↗
+    </a>
         </section>
 
-    </main>
+    </section>
 
-</body>
-</html>
+</main>
+{% endblock %}

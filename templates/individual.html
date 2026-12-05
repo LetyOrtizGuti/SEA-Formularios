@@ -1,44 +1,115 @@
-<!DOCTYPE html>
-<html lang="es">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
+{% block title %}SEA — Solicitud individual{% endblock %}
 
-    <title>SEA | Solicitud Individual</title>
+{% block content %}
+<main class="form-layout">
+    <aside class="form-sidebar">
+        <span class="eyebrow">01 / ESTUDIANTES</span>
+        <h1>Inscripción individual.</h1>
+        <p>Conecta con otros estudiantes, comparte ideas y forma
+        parte del ecosistema de emprendimiento universitario.</p>
+        <div class="sidebar-note">
+            <span>01</span> Tu identidad
+            <br><br>
+            <span>02</span> Tu motivación
+        </div>
+        <a class="back-link" href="{{ url_for('home') }}">← Volver a SEA</a>
+    </aside>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+    <form class="modern-form" action="{{ url_for('individual') }}" method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <span class="eyebrow">FORMULARIO DE INSCRIPCIÓN</span>
+        <h2>Información personal y académica</h2>
+        <p class="muted">Los campos con * son obligatorios.</p>
 
-<body>
+        <section class="form-section">
+            <h3>01. Información personal</h3>
 
-    <main>
+            <div class="fields">
+                <label>Nombre completo *
+                    <input type="text" name="name"
+                    placeholder="Tu nombre y apellidos" required>
+                </label>
 
-        <h1>Solicitud Individual</h1>
+                <label>Email universitario *
+                    <input type="email" name="email"
+                    placeholder="nombre@universidad.es" required>
+                </label>
 
-        <p>Únete a SEA como estudiante emprendedor.</p>
-        <p><strong>Los campos marcados con * son obligatorios.</strong></p>
+                <label>Universidad *
+                    <input type="text" name="university"
+                    placeholder="Tu universidad" required>
+                </label>
 
-        <form action="{{ url_for('individual') }}" method="POST">
+                <label>Grado universitario *
+                    <input type="text" name="degree"
+                    placeholder="¿Qué estudias?" required>
+                </label>
 
-            <label>Nombre completo *</label>
-            <input type="text" name="name" placeholder="Tu nombre completo" required>
-            <label>Email universitario *</label>
-            <input type="email" name="email" placeholder="nombre@universidad.es" required>
-            <label>Universidad *</label>
-            <input type="text" name="university" placeholder="Tu universidad" required>
-            <label>Grado universitario *</label>
-           <input type="text" name="degree" placeholder="Tu grado" required>
-            <label>Perfil de LinkedIn (opcional)</label>
-            <input type="url" name="linkedin" placeholder="https://linkedin.com/in/...">
-            <label>¿Por qué quieres unirte a SEA? *</label>
-           <textarea name="motivation" placeholder="Cuéntanos tu motivación" required></textarea> 
-            <button type="submit">Enviar solicitud</button>
+                <label class="full">LinkedIn · Opcional
+                    <input type="url" name="linkedin"
+                    placeholder="https://linkedin.com/in/...">
+                </label>
+            </div>
+        </section>
 
-        </form>
+        <section class="form-section">
+            <h3>02. Tu motivación</h3>
+            <label>¿Por qué quieres unirte a SEA? *
+                <textarea name="motivation" required
+                placeholder="Tus intereses, objetivos, ideas y aquello que te gustaría aportar..."></textarea>
+            </label>
+        </section>
 
-    </main>
+        
 
-</body>
-<a class="back-link" href="{{ url_for('home') }}">← Volver a SEA</a>
-</html>
+<section class="form-section privacy-section">
+
+    <h3>Privacidad y visibilidad</h3>
+
+    <p>Tu participacion en SEA es voluntaria.
+    Tu decides que informacion quieres compartir.</p>
+
+    <label class="consent-option">
+        <input type="checkbox" name="searchable" value="true">
+        <span>
+            <strong>Visibilidad del perfil</strong><br>
+            Autorizo que el nombre del perfil, universidad,
+            estudios o actividad e intereses aparezcan
+            en SEA Intelligence, incluyendo las busquedas
+            realizadas por visitantes sin cuenta.
+        </span>
+    </label>
+
+    <label class="consent-option">
+        <input type="checkbox" name="share_contact" value="true">
+        <span>
+            <strong>Compartir datos de contacto</strong><br>
+            Autorizo que el correo electronico y LinkedIn
+            sean visibles exclusivamente para usuarios
+            registrados, aprobados por SEA y con una
+            sesion iniciada, con la finalidad de facilitar
+            conexiones y colaboraciones profesionales.
+        </span>
+    </label>
+
+    <div class="privacy-note">
+        Los visitantes anonimos y los usuarios no aprobados
+        no podran consultar estos datos de contacto
+        a traves del buscador.
+        Para compartir el contacto debes autorizar tambien
+        la visibilidad del perfil.
+    </div>
+
+    <p>
+        Ambas autorizaciones son opcionales y no condicionan
+        la inscripcion en SEA.
+    </p>
+
+</section>
+
+<button class="button" type="submit">Enviar inscripción ↗</button>
+    </form>
+</main>
+{% endblock %}

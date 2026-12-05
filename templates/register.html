@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <span class="auth-tag">SEA · JOIN THE COMMUNITY</span>
+
+    <h1>Become a member.</h1>
+
+    <p>Forma parte del futuro del emprendimiento universitario.</p>
+
+    {% if success %}
+
+        <div class="auth-success">
+            Tu cuenta se ha creado correctamente.
+            Está pendiente de aprobación por SEA.
+        </div>
+
+        <a href="{{ url_for('auth.login') }}">
+            Volver al inicio de sesión
+        </a>
+
+    {% else %}
+
+        {% if error %}
+            <p class="auth-error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" class="modern-form">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label>Nombre completo</label>
+            <input type="text" name="name"
+                   maxlength="150" required>
+
+            <label>Correo electrónico</label>
+            <input type="email" name="email"
+                   maxlength="150" required>
+
+            <label>Contraseña</label>
+            <input type="password" name="password"
+                   minlength="8" maxlength="128"
+                   autocomplete="new-password" required>
+
+            <p>Utiliza al menos 8 caracteres.</p>
+
+            <button class="button" type="submit">
+                Solicitar acceso ↗
+            </button>
+
+        </form>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

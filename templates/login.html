@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <span class="auth-tag">SEA · MEMBER ACCESS</span>
+
+    <h1>Welcome back.</h1>
+
+    <p>Las grandes ideas empiezan con una conexión.</p>
+
+    {% if error %}
+        <p class="auth-error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" class="modern-form">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>Correo electrónico</label>
+        <input type="email" name="email"
+               autocomplete="email" required>
+
+        <label>Contraseña</label>
+        <input type="password" name="password"
+               autocomplete="current-password" required>
+
+        <button class="button" type="submit">
+            Iniciar sesión ↗
+        </button>
+
+    </form>
+
+    <p>
+        ¿Todavía no eres miembro?
+        <a href="{{ url_for('auth.register') }}">
+            Solicita acceso
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

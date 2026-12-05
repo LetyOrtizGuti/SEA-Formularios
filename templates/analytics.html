@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="admin-container">
+<span class="auth-tag">SEA · DATA INTELLIGENCE</span>
+<h1>Community analytics.</h1>
+<p>Understand your community. Discover opportunities.</p>
+<div class="admin-stats">
+{% for label, value in [("Estudiantes", data.stats.students), ("Clubes", data.stats.clubs), ("Universidades", data.stats.universities), ("Perfiles visibles", data.stats.visible_profiles), ("Total inscripciones", data.stats.total_applications)] %}
+<div class="stat-card"><span>{{ label }}</span><h2>{{ value }}</h2></div>
+{% endfor %}
+</div>
+<div class="analytics-grid">
+{% for title, chart in [("Evolución mensual", data.evolution), ("Ranking de universidades", data.universities), ("Grados universitarios", data.degrees)] %}
+<section class="analytics-card">
+<h2>{{ title }}</h2>
+{% for label in chart.labels %}
+<div class="analytics-label"><span>{{ label }}</span><strong>{{ chart['values'][loop.index0] }}</strong></div>
+<div class="analytics-track"><div class="analytics-bar" style="width: {{ chart['values'][loop.index0] / (chart['values']|max) * 100 }}%"></div></div>
+{% else %}<p>Todavía no hay datos disponibles.</p>{% endfor %}
+</section>
+{% endfor %}
+</div>
+<p class="analytics-note">Datos actualizados desde PostgreSQL. Incluye las inscripciones de prueba existentes.</p>
+<a class="button" href="{{ url_for("admin.dashboard") }}">Volver a administración</a>
+</div>
+{% endblock %}

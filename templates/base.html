@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SEA{% endblock %}</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='sea.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="brand" href="{{ url_for('home') }}">SEA<span>.</span></a>
+        <div class="nav-links">
+<a href="{{ url_for('intelligence') }}">Intelligence ✧</a>
+            <a href="{{ url_for('home') }}">Comunidad</a>
+            <a href="{{ url_for('club') }}">Clubes</a>
+            <a class="nav-button" href="{{ url_for('individual') }}">Únete a SEA ↗</a>
+        </div>
+    
+<div class="member-access">
+    {% if current_user.is_authenticated %}
+
+        <span>{{ current_user.name }}</span>
+
+        <form action="{{ url_for('auth.logout') }}"
+              method="POST">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit" class="member-button">
+                Cerrar sesion
+            </button>
+        </form>
+
+    {% else %}
+
+        <a class="member-button"
+           href="{{ url_for('auth.login') }}">
+            Iniciar sesion
+        </a>
+
+    {% endif %}
+</div>
+
+{% if current_user.is_authenticated and current_user.approved and current_user.role == 'admin' %}
+    <a class="member-button"
+       href="{{ url_for('admin.dashboard') }}">
+        Administracion
+    </a>
+{% endif %}
+</nav>
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        <strong>sea.</strong>
+        <p>Spanish Entrepreneurship Association</p>
+        <span>Made for students. Built by students.</span>
+    </footer>
+</body>
+</html>
